@@ -1,0 +1,18 @@
+RUANG BK - PAKET GITHUB
+
+Isi paket:
+1. aplikasi-guru-bk.html   -> aplikasi
+2. package.json            -> daftar komponen
+3. capacitor.config.json   -> pengaturan aplikasi
+4. debug.keystore          -> kunci tanda tangan tetap
+5. .github/workflows/build-apk.yml -> resep otomatis pembuat APK
+6. build-apk-salinan.yml   -> salinan resep (isinya sama), untuk ditempel manual bila folder .github tidak bisa diunggah
+
+CARA:
+1. Ekstrak ZIP ini.
+2. Di GitHub, buat repositori baru (Private).
+3. Add file > Upload files, pilih file nomor 1-4 (dan folder .github bila bisa).
+4. Jika folder .github tidak bisa diunggah: Add file > Create new file, ketik nama
+   .github/workflows/build-apk.yml
+   lalu tempel isi build-apk-salinan.yml, lalu Commit changes.
+5. Buka tab Actions, tunggu centang hijau, unduh RuangBK-apk di bagian Artifacts.

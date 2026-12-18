@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang BK</title>
+<style>
+:root{--bg:#eef1f4;--ink:#13233a;--mut:#5b6b7d;--ac:#0f766e;--ac2:#b45309;--card:#fff;--ln:#d5dce4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header button{background:none;border:0;color:#fff;font-size:22px;padding:0 6px}header h1{font-size:18px;margin:0}
+main{max-width:760px;margin:0 auto;padding:16px}
+.hero{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--ln)}
+.foto{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#cfd8e1;flex:none;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;overflow:hidden}
+.hero h2{margin:0;font-size:20px}.hero p{margin:2px 0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tile b{display:block}.tile span{font-size:13px;color:var(--mut)}.tile:active{background:#e3f1ef}
+h3{margin:20px 0 8px;font-size:15px}
+label{display:block;font-size:14px;margin:10px 0 3px;color:var(--mut)}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;margin:6px 6px 0 0;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ac);border:1px solid var(--ac)}.btn.red{background:#fff;color:#b42318;border:1px solid #b42318}
+.note{background:#fdf3e3;border-left:4px solid var(--ac2);padding:10px 12px;font-size:14px;border-radius:6px;margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list>div{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pwrap{overflow:hidden;margin-top:12px}
+#paper{width:210mm;min-height:297mm;background:#fff;color:#000;padding:15mm 20mm;font:12pt/1.45 "Times New Roman",Times,serif;box-shadow:0 1px 6px #0003;transform-origin:top left}
+#paper p{margin:0 0 9pt;text-align:justify;white-space:pre-wrap}
+.kop{display:flex;align-items:center;gap:12px;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:12px;text-align:center}
+.kop img{width:22mm;height:22mm;object-fit:contain}.kop div{flex:1}.kop .a{font-size:12pt}.kop .b{font-size:15pt;font-weight:bold}.kop .c{font-size:10pt}
+.jdl{text-align:center;font-weight:bold;text-decoration:underline;margin:6pt 0 0}.nom{text-align:center;margin-bottom:10pt}
+.t td{padding:1px 6px 1px 0;vertical-align:top}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:16pt;text-align:center;page-break-inside:avoid}.sg div{min-height:34mm}
+.hid{display:none}
+.rk{border-collapse:collapse;width:100%;font-size:9pt;margin-top:8pt}.rk td,.rk th{border:1px solid #000;padding:2px 4px;vertical-align:top;text-align:left}
+.list small{color:var(--mut)}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}header,main>*:not(#printarea),.noprint{display:none!important}main{padding:0;max-width:none}
+.pwrap{margin:0;overflow:visible;height:auto!important}#paper{zoom:1!important;transform:none!important;box-shadow:none}}
+</style>
+<style id="skin">
+:root{--bg:#f4eff1;--ink:#3b3439;--mut:#857b81;--ac:#c4647f;--soft:#f8e1e7;--card:#fffafb;--ln:#e6dde1}
+[data-mode=gelap]{--bg:#221d21;--ink:#f3e9ec;--mut:#b3a7ac;--card:#2e272c;--ln:#44393f}
+body{font-size:calc(16px*var(--fs,1));background:var(--bg)}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:600}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--ln)}header button{color:var(--ink)}header .gear{margin-left:auto}
+input,textarea,select{background:var(--card)}.btn.alt,.btn.red{background:transparent}
+.note{background:var(--soft);border-left-color:var(--ac)}.list>div{background:var(--card)}
+.tile{background:var(--card);border-radius:16px;border-left:4px solid var(--ac)}.tile:active{background:var(--soft)}
+.hero2{background:linear-gradient(165deg,var(--soft),var(--card) 72%);border:1px solid var(--ln);border-radius:28px;padding:24px 18px;text-align:center}
+.hero2 h2{font-size:1.6rem;margin:0;line-height:1.25}.date{color:var(--mut);margin:4px 0 18px}
+.frame{display:block;margin:0 auto;width:210px;height:260px;background:var(--ln);overflow:hidden;border-radius:105px 105px 22px 22px;border:6px solid var(--card);box-shadow:0 16px 30px -16px #6b4a559c;cursor:pointer;position:relative}
+[data-shape=bulat] .frame{height:210px;border-radius:50%}[data-shape=kotak] .frame{border-radius:22px}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}.frame span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;color:var(--mut);font-size:.9rem}
+.name{margin:14px 0 0;font-size:1.3rem}.role{color:var(--mut);margin:0}
+.q{margin:18px auto 0;max-width:28em;font-style:italic;border-left:3px solid var(--ac);padding-left:12px;text-align:left}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.pill{border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}.pill.o{background:var(--card);color:var(--ac)}
+.today{margin-top:14px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px 16px}.today div{margin-top:4px}
+.sw{display:flex;gap:12px}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw button.on{border-color:var(--ink)}
+</style></head><body>
+<header><button id="back" onclick="go('home')" class="hid" aria-label="Kembali">←</button><h1 id="ttl">Ruang BK</h1><button class="gear" onclick="go('setelan')" aria-label="Pengaturan tampilan">⚙</button></header>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={get(k,d){try{const v=localStorage.getItem('bk_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+set(k,v){try{localStorage.setItem('bk_'+k,JSON.stringify(v));return true}catch(e){alert('Penyimpanan penuh. Gunakan file yang lebih kecil.');return false}}};
+const P=()=>Object.assign({k1:'PEMERINTAH KABUPATEN/KOTA ...',k2:'DINAS PENDIDIKAN',sch:'NAMA SEKOLAH',addr:'Alamat sekolah, telepon, email',logo:'',kota:'',kepsek:'',nipkepsek:'',bk:'',nipbk:'',foto:''},S.get('p',{}));
+const today=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const tbl=r=>'<table class="t">'+r.map(x=>`<tr><td>${x[0]}</td><td>:</td><td>${x[1]}</td></tr>`).join('')+'</table><br>';
+const T={
+panggil_siswa:{n:'Surat Pemanggilan Siswa',sign:'bk',f:[['nama','Nama siswa'],['kelas','Kelas'],['hari','Hari, tanggal'],['waktu','Pukul'],['tempat','Tempat','','Ruang BK'],['perihal','Keperluan','t']],
+ b:v=>`<p>Yth. Sdr. ${v.nama}\nKelas ${v.kelas}\ndi tempat</p><p>Dengan hormat,\nSehubungan dengan layanan bimbingan dan konseling, kami mohon kehadiran Saudara pada:</p>${tbl([['Hari, tanggal',v.hari],['Pukul',v.waktu],['Tempat',v.tempat],['Keperluan',v.perihal]])}<p>Demikian disampaikan, atas kehadirannya diucapkan terima kasih.</p>`},
+panggil_ortu:{n:'Surat Pemanggilan Orang Tua/Wali',sign:'bk',f:[['ortu','Nama orang tua/wali'],['nama','Nama siswa'],['kelas','Kelas'],['hari','Hari, tanggal'],['waktu','Pukul'],['tempat','Tempat','','Ruang BK'],['perihal','Keperluan','t']],
+ b:v=>`<p>Yth. Bapak/Ibu ${v.ortu}\norang tua/wali dari ${v.nama} (Kelas ${v.kelas})\ndi tempat</p><p>Dengan hormat,\nKami mengundang Bapak/Ibu untuk hadir dalam pertemuan dengan Guru BK terkait perkembangan putra/putri Bapak/Ibu, pada:</p>${tbl([['Hari, tanggal',v.hari],['Pukul',v.waktu],['Tempat',v.tempat],['Keperluan',v.perihal]])}<p>Kehadiran Bapak/Ibu sangat kami harapkan demi kebaikan bersama. Terima kasih atas perhatian dan kerja samanya.</p>`},
+janji_siswa:{n:'Surat Perjanjian Siswa',sign:'perj',f:[['nama','Nama siswa'],['kelas','Kelas'],['nis','NIS/NISN'],['masalah','Permasalahan yang dibahas','t'],['janji','Butir perjanjian (satu per baris)','t'],['sanksi','Tindak lanjut jika perjanjian dilanggar','t']],
+ b:v=>`<p>Yang bertanda tangan di bawah ini:</p>${tbl([['Nama',v.nama],['Kelas',v.kelas],['NIS/NISN',v.nis]])}<p>Setelah mengikuti layanan konseling terkait: ${v.masalah}, dengan ini saya menyatakan dengan sadar dan tanpa paksaan untuk:</p><p>${v.janji}</p><p>Apabila saya melanggar pernyataan ini, saya bersedia menerima tindak lanjut sesuai tata tertib dan pembinaan sekolah: ${v.sanksi}</p><p>Demikian surat perjanjian ini dibuat untuk dipatuhi.</p>`},
+naik_syarat:{n:'Surat Perjanjian Naik Kelas Bersyarat',sign:'perj',f:[['nama','Nama siswa'],['kelas','Kelas saat ini'],['nis','NIS/NISN'],['ortu','Nama orang tua/wali'],['alasan','Alasan naik kelas bersyarat','t'],['syarat','Persyaratan yang harus dipenuhi (satu per baris)','t'],['evaluasi','Batas waktu evaluasi']],
+ b:v=>`<p>Yang bertanda tangan di bawah ini, kami selaku siswa dan orang tua/wali:</p>${tbl([['Nama siswa',v.nama],['Kelas',v.kelas],['NIS/NISN',v.nis],['Orang tua/wali',v.ortu]])}<p>menyatakan bahwa siswa tersebut dinaikkan ke kelas berikutnya secara bersyarat berdasarkan keputusan rapat dewan guru, dengan alasan: ${v.alasan}</p><p>Persyaratan yang harus dipenuhi:\n${v.syarat}</p><p>Evaluasi dilakukan paling lambat: ${v.evaluasi}. Apabila persyaratan tidak dipenuhi, status kenaikan kelas ditinjau kembali oleh sekolah sesuai ketentuan yang berlaku.</p><p>Demikian perjanjian ini dibuat dengan penuh kesadaran.</p>`},
+visit:{n:'Surat Kunjungan Rumah (Home Visit)',sign:'bk',f:[['ortu','Nama orang tua/wali'],['nama','Nama siswa'],['kelas','Kelas'],['alamat','Alamat rumah','t'],['hari','Hari, tanggal kunjungan'],['waktu','Pukul'],['tujuan','Tujuan kunjungan','t']],
+ b:v=>`<p>Yth. Bapak/Ibu ${v.ortu}\norang tua/wali dari ${v.nama} (Kelas ${v.kelas})\n${v.alamat}</p><p>Dengan hormat,\nDalam rangka layanan bimbingan dan konseling, kami bermaksud melakukan kunjungan rumah (home visit) pada:</p>${tbl([['Hari, tanggal',v.hari],['Pukul',v.waktu],['Tujuan',v.tujuan]])}<p>Mohon kesediaan Bapak/Ibu menerima kunjungan kami. Informasi yang dibicarakan dijaga kerahasiaannya. Terima kasih.</p>`}
+};
+const sample='Yth. {{nama_penerima}}\n\nDengan hormat,\nBersama ini kami sampaikan bahwa {{isi}}.\n\nDemikian disampaikan, terima kasih.';
+let cur=null,vals={};
+function go(v,a){const m=$('#m');$('#back').classList.toggle('hid',v==='home');window.scrollTo(0,0);V[v](m,a)}
+const V={
+home(m){const p=P();$('#ttl').textContent='Ruang BK';
+ m.innerHTML=`<div class="hero"><label class="foto" style="margin:0;cursor:pointer">${p.foto?`<img class="foto" src="${p.foto}" alt="Foto guru BK">`:'Ketuk untuk unggah foto'}<input type="file" accept="image/*" class="hid" id="ph"></label><div><p>Selamat datang,</p><h2>${esc(p.bk||'Guru BK')}</h2><p>${esc(p.sch)}</p></div></div>
+ <div class="grid">${Object.keys(T).map(k=>`<button class="tile" onclick="go('form','${k}')"><b>${T[k].n}</b><span>Isi, cetak PDF/Excel</span></button>`).join('')}
+ <button class="tile" onclick="go('jurnal')"><b>Jurnal pendampingan</b><span>Catat & rekap per tanggal</span></button>
+ <button class="tile" onclick="go('agenda')"><b>Agenda guru</b><span>Jadwal & rekap kegiatan</span></button>
+ <button class="tile" onclick="go('custom')"><b>Surat lain</b><span>Buat templat sendiri</span></button>
+ <button class="tile" onclick="go('tatib')"><b>Tata tertib sekolah</b><span>Dari file unggahan</span></button>
+ <button class="tile" onclick="go('kop')"><b>Kop surat & profil</b><span>Edit identitas</span></button>
+ <button class="tile" onclick="go('info')"><b>Dasar aturan</b><span>Rujukan & kerahasiaan</span></button></div>`;
+ $('#ph').onchange=e=>img(e.target.files[0],400,d=>{const q=P();q.foto=d;S.set('p',q);go('home')})},
+kop(m){$('#ttl').textContent='Kop surat & profil';const p=P();
+ const f=[['k1','Baris 1 kop (pemerintah)'],['k2','Baris 2 kop (dinas)'],['sch','Nama sekolah'],['addr','Alamat, telepon, email'],['kota','Kota/tempat surat'],['kepsek','Nama kepala sekolah'],['nipkepsek','NIP kepala sekolah'],['bk','Nama guru BK'],['nipbk','NIP guru BK']];
+ m.innerHTML=f.map(x=>`<label>${x[1]}</label><input id="f_${x[0]}" value="${esc(p[x[0]])}">`).join('')+`<label>Logo sekolah</label><input type="file" id="lg" accept="image/*">${p.logo?`<img src="${p.logo}" style="height:60px;margin-top:6px"> <button class="btn red" id="rl">Hapus logo</button>`:''}<br><button class="btn" id="sv">Simpan</button>`;
+ $('#sv').onclick=()=>{const q=P();f.forEach(x=>q[x[0]]=$('#f_'+x[0]).value);S.set('p',q);go('home')};
+ $('#lg').onchange=e=>img(e.target.files[0],300,d=>{const q=P();f.forEach(x=>q[x[0]]=$('#f_'+x[0]).value);q.logo=d;S.set('p',q);go('kop')});
+ if(p.logo)$('#rl').onclick=()=>{const q=P();q.logo='';S.set('p',q);go('kop')}},
+form(m,k){cur=k;const t=T[k];$('#ttl').textContent=t.n;vals=S.get('v_'+k,{});sheet(m,t.f,t.b,t.n,t.sign)},
+custom(m){$('#ttl').textContent='Surat lain';const L=S.get('ct',[]);
+ m.innerHTML=`<h3>Templat tersimpan</h3><div class="list">${L.map((x,i)=>`<div><b>${esc(x.t)}</b><span><button class="btn" onclick="useC(${i})">Pakai</button><button class="btn alt" onclick="editC(${i})">Edit</button><button class="btn red" onclick="delC(${i})">Hapus</button></span></div>`).join('')||'<div>Belum ada templat.</div>'}</div><button class="btn" onclick="editC(-1)">+ Templat baru</button>`},
+tatib(m){$('#ttl').textContent='Tata tertib sekolah';const f=S.get('tt',null);
+ m.innerHTML=`<label>Unggah file tata tertib (PDF, gambar, atau teks)</label><input type="file" id="tf" accept=".pdf,.txt,image/*"><div class="note">Disimpan hanya di HP ini. Batas sekitar 4 MB; untuk PDF besar, kecilkan dahulu atau unggah foto halaman penting.</div><div id="tv"></div>${f?'<button class="btn red" id="td">Hapus file</button>':''}`;
+ const sh=f=>{const v=$('#tv');if(!f)return v.innerHTML='<p>Belum ada file.</p>';
+  if(f.type.startsWith('image/'))v.innerHTML=`<img src="${f.d}" style="max-width:100%">`;
+  else if(f.type==='application/pdf')v.innerHTML=`<embed src="${f.d}" type="application/pdf" style="width:100%;height:70vh"><p class="note">Jika PDF tidak tampil di perangkat ini, unggah sebagai gambar atau teks.</p>`;
+  else v.innerHTML=`<pre style="white-space:pre-wrap">${esc(atob(f.d.split(',')[1]).length?decodeURIComponent(escape(atob(f.d.split(',')[1]))):'')}</pre>`};
+ sh(f);$('#tf').onchange=e=>{const x=e.target.files[0];if(!x)return;if(x.size>4e6)return alert('File lebih dari 4 MB.');const r=new FileReader();r.onload=()=>{if(S.set('tt',{d:r.result,type:x.type||'text/plain',name:x.name}))go('tatib')};r.readAsDataURL(x)};
+ if(f)$('#td').onclick=()=>{localStorage.removeItem('bk_tt');go('tatib')}},
+info(m){$('#ttl').textContent='Dasar aturan';
+ m.innerHTML=`<p>Rujukan umum untuk layanan BK. Periksa selalu versi terbaru dan ketentuan dinas pendidikan/sekolah Anda.</p><ul><li><b>Permendikbud No. 111 Tahun 2014</b> tentang Bimbingan dan Konseling pada Pendidikan Dasar dan Menengah (asas kerahasiaan, layanan, kolaborasi dengan orang tua).</li><li><b>Permendikbudristek No. 46 Tahun 2023</b> tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Satuan Pendidikan.</li><li><b>UU No. 27 Tahun 2022</b> tentang Pelindungan Data Pribadi.</li></ul><div class="note">Pengingat: catat hanya data yang perlu, jangan cantumkan detail sensitif (kekerasan, kondisi keluarga, kesehatan) dalam surat yang dibawa siswa. Surat pemanggilan cukup menyebut keperluan secara umum. Surat ini bukan format baku nasional; sesuaikan dengan kebijakan sekolah.</div>`}};
+function img(file,max,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.85))};i.src=r.result};r.readAsDataURL(file)}
+function sheet(m,fields,body,title,sign,key){
+ const ob=body;let lastV={};body=v=>{lastV=v;return vals._m&&vals._man!=null?'<p>'+esc(vals._man)+'</p>':ob(v)};
+ const all=[['nomor','Nomor surat'],['tglsurat','Tanggal surat','','' ]].concat(fields);
+ m.innerHTML=`<div class="noprint">${all.map(f=>`<label>${f[1]}</label>${f[2]==='t'?`<textarea data-k="${f[0]}"></textarea>`:`<input data-k="${f[0]}">`}`).join('')}<div class="row"><button class="btn" id="pr">Unduh PDF (A4)</button><button class="btn alt" id="xl">Unduh Excel</button></div><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="mm" style="width:auto"> Edit naskah secara manual</label><textarea id="mt" class="hid" style="min-height:240px"></textarea><button class="btn alt hid" id="mg">Isi ulang dari isian otomatis</button><div class="note">Naskah terisi otomatis dari isian di atas. Centang pilihan manual untuk mengubah teksnya sendiri. Setelah file dibuat, pilih tempat menyimpan atau aplikasi untuk membagikannya.</div></div><div class="pwrap" id="printarea"><div id="paper"></div></div>`;
+ const draw=()=>{const p=P(),v={};all.forEach(f=>v[f[0]]=esc(vals[f[0]]??f[3]??''));if(!vals.tglsurat)v.tglsurat=today();
+  const sg=sign==='perj'?`<div>Siswa<br><br><br><br>(${v.nama||'........'})</div><div>Orang tua/wali<br><br><br><br>(${v.ortu||'........'})</div><div>Guru BK<br><br><br><br>${esc(p.bk)}<br>NIP. ${esc(p.nipbk)}</div><div>Mengetahui,<br>Kepala Sekolah<br><br><br>${esc(p.kepsek)}<br>NIP. ${esc(p.nipkepsek)}</div>`:`<div>Mengetahui,<br>Kepala Sekolah<br><br><br><br>${esc(p.kepsek)}<br>NIP. ${esc(p.nipkepsek)}</div><div>Guru BK<br><br><br><br>${esc(p.bk)}<br>NIP. ${esc(p.nipbk)}</div>`;
+  $('#paper').innerHTML=`<div class="kop">${p.logo?`<img src="${p.logo}">`:''}<div><div class="a">${esc(p.k1)}</div><div class="a">${esc(p.k2)}</div><div class="b">${esc(p.sch)}</div><div class="c">${esc(p.addr)}</div></div></div><div class="jdl">${esc(title.toUpperCase())}</div><div class="nom">Nomor: ${v.nomor||'..../..../....'}</div>${body(v)}<p style="text-align:right;margin-top:10pt">${esc(p.kota)}${p.kota?', ':''}${v.tglsurat}</p><div class="sg">${sg}</div>`;
+  const w=Math.min(1,(innerWidth-32)/794);$('#paper').style.zoom=w;$('.pwrap').style.height='auto'};
+ document.querySelectorAll('[data-k]').forEach(el=>{el.value=vals[el.dataset.k]??(all.find(f=>f[0]===el.dataset.k)[3]||'');el.oninput=()=>{vals[el.dataset.k]=el.value;S.set(key||('v_'+cur),vals);draw()}});
+ draw();$('#pr').onclick=()=>dlPdf(title.replace(/\W+/g,'_'));
+ const mm=$('#mm'),mt=$('#mt'),sv2=()=>S.set(key||('v_'+cur),vals),gen=()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:-9999px;white-space:pre-wrap';d.innerHTML=ob(lastV);document.body.appendChild(d);const t=d.innerText.trim();d.remove();return t};
+ const show=()=>{mt.classList.toggle('hid',!vals._m);$('#mg').classList.toggle('hid',!vals._m);mm.checked=!!vals._m;mt.value=vals._man||''};
+ mm.onchange=()=>{vals._m=mm.checked;if(vals._m&&vals._man==null)vals._man=gen();sv2();show();draw()};
+ mt.oninput=()=>{vals._man=mt.value;sv2();draw()};
+ $('#mg').onclick=()=>{vals._man=gen();sv2();show();draw()};show();
+ $('#xl').onclick=()=>{const p=P(),rows=all.map(f=>`<tr><td><b>${esc(f[1])}</b></td><td>${esc(vals[f[0]]||'')}</td></tr>`).join(''),
+  isi=$('#paper').innerText.split('\n').filter(x=>x.trim()).map(x=>`<tr><td colspan="2">${esc(x)}</td></tr>`).join('');
+  const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Surat</x:Name><x:WorksheetOptions><x:Print><x:PaperSizeIndex>9</x:PaperSizeIndex></x:Print></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table><tr><td colspan="2" align="center"><b>${esc(p.k1)}<br>${esc(p.k2)}<br>${esc(p.sch)}</b><br>${esc(p.addr)}</td></tr>${rows}<tr><td colspan="2"></td></tr>${isi}</table></body></html>`;
+  saveFile(title.replace(/\W+/g,'_')+'.xls','application/vnd.ms-excel',new TextEncoder().encode(h))}}
+function useC(i){const c=S.get('ct',[])[i],ks=[...new Set([...c.b.matchAll(/{{\s*([\w ]+?)\s*}}/g)].map(x=>x[1]))];cur='c'+c.id;vals=S.get('v_'+cur,{});$('#ttl').textContent=c.t;
+ sheet($('#m'),ks.map(k=>[k,k.replace(/_/g,' '),'t']),v=>'<p>'+c.b.replace(/{{\s*([\w ]+?)\s*}}/g,(_,k)=>v[k]||'........')+'</p>',c.t,'bk')}
+function editC(i){const c=i<0?{id:Date.now(),t:'',b:sample}:S.get('ct',[])[i];$('#ttl').textContent='Templat surat';
+ $('#m').innerHTML=`<label>Judul surat</label><input id="ct_t" value="${esc(c.t)}"><label>Isi surat — tulis {{nama_isian}} untuk bagian yang diisi tiap kali</label><textarea id="ct_b" style="min-height:240px">${esc(c.b)}</textarea><button class="btn" id="cs">Simpan templat</button>`;
+ $('#cs').onclick=()=>{const L=S.get('ct',[]);c.t=$('#ct_t').value||'Surat';c.b=$('#ct_b').value;i<0?L.push(c):L[i]=c;S.set('ct',L);go('custom')}}
+function delC(i){if(!confirm('Hapus templat ini?'))return;const L=S.get('ct',[]);L.splice(i,1);S.set('ct',L);go('custom')}
+const CFG={
+jr:{t:'Jurnal pendampingan siswa',f:[['tgl','Tanggal','date'],['nama','Nama siswa'],['kelas','Kelas'],['jenis','Jenis layanan','s',['Konseling individu','Konseling kelompok','Bimbingan klasikal','Pembinaan siswa','Konsultasi orang tua','Kunjungan rumah','Mediasi','Lainnya']],['masalah','Permasalahan','t'],['tindakan','Tindakan / pembinaan','t'],['tl','Hasil / tindak lanjut','t']]},
+ag:{t:'Agenda guru',asc:1,f:[['tgl','Tanggal','date'],['jam','Waktu','time'],['keg','Kegiatan'],['tempat','Tempat'],['st','Status','s',['Belum','Selesai','Ditunda']],['cat','Catatan','t']]}};
+const ymd=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fd=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'';
+const pg=k=>({jr:'jurnal',ag:'agenda'}[k]||CFG[k].pg);let rg={};
+V.jurnal=m=>crud(m,'jr');V.agenda=m=>crud(m,'ag');
+function rows(k){const c=CFG[k],r=rg[k]||{};return S.get(k,[]).filter(x=>(!r.a||x.tgl>=r.a)&&(!r.b||x.tgl<=r.b)).sort((p,q)=>{const s=(p.tgl+(p.jam||'')).localeCompare(q.tgl+(q.jam||''));return c.asc?s:-s})}
+function crud(m,k){const c=CFG[k],r=rg[k]||{},L=rows(k);$('#ttl').textContent=c.t;
+ m.innerHTML=`<button class="btn" onclick="frm('${k}')">+ ${c.add||(k=='jr'?'Catat pendampingan':'Tambah agenda')}</button>
+ <h3>Filter dan rekap per tanggal</h3><div class="row"><div style="flex:1"><label>Dari</label><input type="date" id="ra" value="${r.a||''}"></div><div style="flex:1"><label>Sampai</label><input type="date" id="rb" value="${r.b||''}"></div></div>
+ <button class="btn alt" id="rf">Terapkan filter</button><button class="btn" onclick="rekap('${k}','pdf')">Rekap PDF</button><button class="btn" onclick="rekap('${k}','xls')">Rekap Excel</button>
+ ${k=='jr'?'<div class="note">Jurnal bersifat rahasia. Simpan rekap yang diunduh di tempat yang aman dan jangan dibagikan ke pihak yang tidak berkepentingan.</div>':''}
+ <div class="list">${L.map(x=>`<div><span>${c.sum?c.sum(x):k=='jr'?`<b>${fd(x.tgl)}</b> ${esc(x.nama)} (${esc(x.kelas)})<br><small>${esc(x.jenis)}</small>`:`<b>${fd(x.tgl)} ${esc(x.jam)}</b> ${esc(x.keg)}<br><small>${esc(x.tempat)}${x.tempat?' · ':''}${esc(x.st)}</small>`}</span><span>${k=='ag'&&x.st!='Selesai'?`<button class="btn" onclick="tog(${x.id})">Selesai</button>`:''}${k!='ag'?`<button class="btn alt" onclick="one('${k}',${x.id})">Cetak</button>`:''}<button class="btn alt" onclick="frm('${k}',${x.id})">Edit</button><button class="btn red" onclick="delR('${k}',${x.id})">Hapus</button></span></div>`).join('')||'<div>Belum ada data pada rentang ini.</div>'}</div>`;
+ $('#rf').onclick=()=>{rg[k]={a:$('#ra').value,b:$('#rb').value};crud(m,k)}}
+function frm(k,id){const c=CFG[k],x=id?S.get(k,[]).find(r=>r.id===id):{tgl:ymd(),st:'Belum'};$('#ttl').textContent=c.t;
+ $('#m').innerHTML=c.f.map(f=>`<label>${f[1]}</label>`+(f[2]=='t'?`<textarea data-f="${f[0]}">${esc(x[f[0]])}</textarea>`:f[2]=='s'?`<select data-f="${f[0]}">${f[3].map(o=>`<option${x[f[0]]==o?' selected':''}>${o}</option>`).join('')}</select>`:`<input data-f="${f[0]}" type="${f[2]||'text'}" value="${esc(x[f[0]])}">`)).join('')+`<button class="btn" id="fs">Simpan</button><button class="btn alt" id="fc">Batal</button>`;
+ $('#fc').onclick=()=>go(pg(k));
+ $('#fs').onclick=()=>{const o=x.id?x:{id:Date.now()};document.querySelectorAll('[data-f]').forEach(e=>o[e.dataset.f]=e.value);if(!o.tgl)return alert('Isi tanggal.');const L=S.get(k,[]).filter(r=>r.id!==o.id);L.push(o);S.set(k,L);go(pg(k))}}
+function delR(k,id){if(!confirm('Hapus catatan ini?'))return;S.set(k,S.get(k,[]).filter(r=>r.id!==id));go(pg(k))}
+function tog(id){const L=S.get('ag',[]);L.forEach(r=>{if(r.id===id)r.st='Selesai'});S.set('ag',L);go('agenda')}
+function rekap(k,mode){const c=CFG[k],r=rg[k]||{},L=rows(k);if(!c.asc)L.reverse();if(!L.length)return alert('Tidak ada data pada rentang tanggal ini.');
+ const p=P(),per=`Periode: ${r.a?fd(r.a):'awal'} s.d. ${r.b?fd(r.b):'sekarang'}`,ttl='REKAP '+c.t.toUpperCase();
+ const tb=`<table class="rk" border="1"><tr><th>No</th>${c.f.map(f=>`<th>${f[1]}</th>`).join('')}</tr>${L.map((x,i)=>`<tr><td>${i+1}</td>${c.f.map(f=>`<td>${esc(f[2]=='date'?fd(x[f[0]]):x[f[0]])}</td>`).join('')}</tr>`).join('')}</table>`;
+ const kop=`<div class="a">${esc(p.k1)}</div><div class="a">${esc(p.k2)}</div><div class="b">${esc(p.sch)}</div><div class="c">${esc(p.addr)}</div>`;
+ if(mode=='xls'){const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><p align="center"><b>${esc(p.k1)}<br>${esc(p.k2)}<br>${esc(p.sch)}</b><br>${esc(p.addr)}</p><p align="center"><b>${ttl}</b><br>${per}</p>${tb}</body></html>`;
+  return saveFile('rekap_'+pg(k)+'_'+ymd()+'.xls','application/vnd.ms-excel',new TextEncoder().encode(h))}
+ $('#m').innerHTML=`<div class="noprint"><button class="btn" onclick="dlPdf('rekap_${pg(k)}_${ymd()}')">Unduh PDF (A4)</button><button class="btn alt" onclick="go('${pg(k)}')">Kembali</button></div><div class="pwrap" id="printarea"><div id="paper"><div class="kop">${p.logo?`<img src="${p.logo}">`:''}<div>${kop}</div></div><div class="jdl">${esc(ttl)}</div><div class="nom">${esc(per)}</div>${tb}<div class="sg" style="grid-template-columns:1fr"><div style="text-align:right">${esc(p.kota)}${p.kota?', ':''}${today()}<br>Guru BK<br><br><br><br>${esc(p.bk)}<br>NIP. ${esc(p.nipbk)}</div></div></div></div>`;
+ $('#paper').style.zoom=Math.min(1,(innerWidth-32)/794)}
+const AC={mawar:['#c4647f','#f8e1e7','Mawar'],persik:['#d4806f','#fae6de','Persik'],lavender:['#9473ad','#eee6f4','Lavender'],abu:['#66768c','#e4e9ef','Abu biru']};
+const CF=()=>Object.assign({acc:'mawar',mode:'terang',fs:1,shape:'arch',show:1,sapa:'',quote:'Setiap anak punya cerita. Tugas kita mendengarkan sebelum menilai.'},S.get('cfg',{}));
+function skin(){const c=CF(),a=AC[c.acc]||AC.mawar,r=document.documentElement;r.style.setProperty('--ac',a[0]);r.style.setProperty('--soft',c.mode=='gelap'?a[0]+'33':a[1]);r.style.setProperty('--fs',c.fs);r.dataset.mode=c.mode;r.dataset.shape=c.shape}
+V.home=function(m){const p=P(),c=CF(),h=new Date().getHours(),sp=h<11?'pagi':h<15?'siang':h<18?'sore':'malam',nm=c.sapa||p.bk||'Bapak/Ibu',
+ ag=S.get('ag',[]).filter(x=>x.tgl===ymd()&&x.st!='Selesai').sort((a,b)=>(a.jam||'').localeCompare(b.jam||''));$('#ttl').textContent='Ruang BK';
+ const tl=[...Object.keys(T).map(k=>[`go('form','${k}')`,T[k].n,'Isi, cetak PDF/Excel']),["go('naskah')",'Perbendaharaan naskah','Contoh naskah surat BK'],["go('custom')",'Surat lain','Buat templat sendiri'],["go('jurnal')",'Jurnal pendampingan','Catat dan rekap'],["go('kelas')",'Kelas dan absensi','Daftar siswa, absen harian'],["go('lapbul')",'Laporan bulanan','Rekap otomatis per bulan'],["go('agenda')",'Agenda guru','Jadwal kegiatan'],["go('tatib')",'Tata tertib sekolah','Dari file unggahan'],["go('kop')",'Kop surat dan profil','Edit identitas'],["go('info')",'Dasar aturan','Rujukan dan kerahasiaan'],["go('siswa')",'Data siswa','Buku pribadi dan riwayat'],["go('kasus')",'Manajemen kasus','Status dan tindak lanjut'],["go('pelanggaran')",'Pembinaan siswa','Pelanggaran bertahap'],["go('program')",'Program BK','Rencana program'],["go('rpl')",'RPL','Rencana pelaksanaan layanan'],["go('cadangan')",'Cadangan data','Simpan dan pulihkan'],["go('setelan')",'Pengaturan tampilan','Warna, huruf, foto']];
+ m.innerHTML=`<section class="hero2"><h2>Selamat ${sp}, ${esc(nm)}.</h2><p class="date">${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+ <label class="frame">${p.foto?`<img src="${p.foto}" alt="Foto guru BK">`:'<span>Ketuk untuk menambahkan foto</span>'}<input type="file" accept="image/*" class="hid" id="ph"></label>
+ <p class="name serif">${esc(p.bk||'Guru BK')}</p><p class="role">Guru BK · ${esc(p.sch)}</p>${c.show?`<p class="q">${esc(c.quote)}</p>`:''}
+ <div class="pills"><button class="pill" onclick="go('jurnal')">Catat jurnal</button><button class="pill o" onclick="go('form','panggil_ortu')">Surat panggilan</button><button class="pill o" onclick="go('agenda')">Agenda</button></div></section>
+ <div class="today"><b class="serif">Agenda hari ini</b>${ag.length?ag.map(x=>`<div>${esc(x.jam||'-')} · ${esc(x.keg)}</div>`).join(''):'<div style="color:var(--mut)">Tidak ada agenda tersisa.</div>'}</div>
+ <div class="grid">${tl.map(t=>`<button class="tile" onclick="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}</div>`;
+ $('#ph').onchange=e=>img(e.target.files[0],500,d=>{const q=P();q.foto=d;S.set('p',q);go('home')})};
+V.setelan=function(m){$('#ttl').textContent='Pengaturan tampilan';const c=CF(),sv=o=>{S.set('cfg',Object.assign(CF(),o));skin()};
+ m.innerHTML=`<label>Sapaan di beranda (kosongkan untuk memakai nama guru BK)</label><input id="s_sapa" value="${esc(c.sapa)}" placeholder="mis. Bu Rina">
+ <label>Warna aksen</label><div class="sw">${Object.keys(AC).map(k=>`<button data-a="${k}" class="${c.acc==k?'on':''}" style="background:${AC[k][0]}" aria-label="${AC[k][2]}"></button>`).join('')}</div>
+ <label>Mode</label><select id="s_mode"><option value="terang">Terang</option><option value="gelap">Gelap lembut</option></select>
+ <label>Ukuran huruf</label><select id="s_fs"><option value="0.9">Kecil</option><option value="1">Normal</option><option value="1.15">Besar</option></select>
+ <label>Bentuk foto</label><select id="s_shape"><option value="arch">Lengkung</option><option value="bulat">Bulat</option><option value="kotak">Kotak</option></select>
+ <label>Tampilkan kutipan</label><select id="s_show"><option value="1">Ya</option><option value="0">Tidak</option></select>
+ <label>Kutipan</label><textarea id="s_q">${esc(c.quote)}</textarea>
+ <button class="btn" id="s_ok">Simpan</button><button class="btn alt" id="s_rf">Hapus foto</button><button class="btn red" id="s_rs">Kembalikan bawaan</button>`;
+ $('#s_mode').value=c.mode;$('#s_fs').value=String(c.fs);$('#s_shape').value=c.shape;$('#s_show').value=String(c.show);
+ document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{sv({acc:b.dataset.a});V.setelan(m)});
+ $('#s_mode').onchange=e=>sv({mode:e.target.value});$('#s_fs').onchange=e=>sv({fs:parseFloat(e.target.value)});$('#s_shape').onchange=e=>sv({shape:e.target.value});$('#s_show').onchange=e=>sv({show:+e.target.value});
+ $('#s_ok').onclick=()=>{sv({sapa:$('#s_sapa').value,quote:$('#s_q').value});go('home')};
+ $('#s_rf').onclick=()=>{const q=P();q.foto='';S.set('p',q);alert('Foto dihapus.')};
+ $('#s_rs').onclick=()=>{if(confirm('Kembalikan semua pengaturan tampilan?')){localStorage.removeItem('bk_cfg');skin();go('setelan')}}};
+const PCSS='.pp{width:794px;box-sizing:border-box;padding:57px 76px;background:#fff;color:#000;font:16px/1.45 "Times New Roman",Times,serif}.pp p{margin:0 0 12px;text-align:justify;white-space:pre-wrap}.kop{display:flex;align-items:center;gap:12px;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:12px;text-align:center}.kop img{width:83px;height:83px;object-fit:contain}.kop div{flex:1}.a{font-size:16px}.b{font-size:20px;font-weight:bold}.c{font-size:13px}.jdl{text-align:center;font-weight:bold;text-decoration:underline;margin-top:8px}.nom{text-align:center;margin-bottom:13px}.t td{padding:1px 6px 1px 0;vertical-align:top}.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:21px;text-align:center}.sg div{min-height:128px}.rk{border-collapse:collapse;width:100%;font-size:12px;margin-top:10px}.rk td,.rk th{border:1px solid #000;padding:2px 4px;vertical-align:top;text-align:left}';
+document.head.insertAdjacentHTML('beforeend','<style>'+PCSS+'</style>');
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+async function saveFile(name,mime,u8){const C=window.Capacitor,P=C&&C.Plugins;
+ if(C&&C.isNativePlatform&&C.isNativePlatform()&&P&&P.Filesystem&&P.Share){try{await P.Filesystem.writeFile({path:name,data:b64(u8),directory:'CACHE'});const r=await P.Filesystem.getUri({path:name,directory:'CACHE'});await P.Share.share({title:name,url:r.uri,dialogTitle:'Simpan atau bagikan'})}catch(e){if(!/cancel/i.test(e.message||''))alert('Gagal menyimpan file: '+(e.message||e))}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u8],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function mkpdf(jp){const parts=[],off=[],enc=new TextEncoder();let len=0;const add=x=>{const u=typeof x=='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+ const obj=(n,s,bin)=>{off[n]=len;add(n+' 0 obj\n'+s);if(bin){add('\nstream\n');add(bin);add('\nendstream')}add('\nendobj\n')};
+ const N=jp.length,T=3+N*3;add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Kids[${jp.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]/Count ${N}>>`);
+ jp.forEach((p,i)=>{const a=3+i*3,cs='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`);obj(a+1,`<</Length ${cs.length}>>`,enc.encode(cs));obj(a+2,`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.b.length}>>`,p.b)});
+ const xr=len;add(`xref\n0 ${T}\n0000000000 65535 f \n`+off.slice(1,T).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${T}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+ const out=new Uint8Array(len);let q=0;parts.forEach(u=>{out.set(u,q);q+=u.length});return out}
+async function paperToPdf(node){const c=node.cloneNode(true);c.removeAttribute('id');c.style.zoom='';c.classList.add('pp');
+ const w=document.createElement('div');w.style.cssText='position:fixed;left:-9999px;top:0';w.appendChild(c);document.body.appendChild(w);const h=c.offsetHeight;w.remove();
+ const W=794,PH=1123,n=Math.max(1,Math.ceil(h/PH)),sc=2;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${n*PH}"><style>${PCSS}</style><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(c)}</foreignObject></svg>`;
+ const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('gagal merender halaman'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ const cv=document.createElement('canvas');cv.width=W*sc;cv.height=n*PH*sc;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);
+ const jp=[];for(let i=0;i<n;i++){const pc=document.createElement('canvas');pc.width=W*sc;pc.height=PH*sc;pc.getContext('2d').drawImage(cv,0,-i*PH*sc);const b=atob(pc.toDataURL('image/jpeg',.92).split(',')[1]),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);jp.push({b:u,w:pc.width,h:pc.height})}
+ return mkpdf(jp)}
+async function dlPdf(fn){try{await saveFile(fn+'.pdf','application/pdf',await paperToPdf($('#paper')))}catch(e){alert('Gagal membuat PDF: '+(e.message||e))}}
+function dlXls(title,per,body,fn){const p=P(),h=`<html><head><meta charset="utf-8"></head><body><p align="center"><b>${esc(p.k1)}<br>${esc(p.k2)}<br>${esc(p.sch)}</b><br>${esc(p.addr)}</p><p align="center"><b>${esc(title.toUpperCase())}</b><br>${esc(per)}</p>${body}</body></html>`;saveFile(fn+'.xls','application/vnd.ms-excel',new TextEncoder().encode(h))}
+function doc(m,back,title,per,body,fn){const p=P();$('#ttl').textContent=title;
+ m.innerHTML=`<div class="noprint"><button class="btn" id="d1">Unduh PDF (A4)</button><button class="btn alt" id="d2">Unduh Excel</button><button class="btn alt" onclick="${back}">Kembali</button></div><div class="pwrap" id="printarea"><div id="paper"><div class="kop">${p.logo?`<img src="${p.logo}">`:''}<div><div class="a">${esc(p.k1)}</div><div class="a">${esc(p.k2)}</div><div class="b">${esc(p.sch)}</div><div class="c">${esc(p.addr)}</div></div></div><div class="jdl">${esc(title.toUpperCase())}</div><div class="nom">${esc(per)}</div>${body}<div class="sg" style="grid-template-columns:1fr"><div style="text-align:right">${esc(p.kota)}${p.kota?', ':''}${today()}<br>Guru BK<br><br><br><br>${esc(p.bk)}<br>NIP. ${esc(p.nipbk)}</div></div></div></div>`;
+ $('#paper').style.zoom=Math.min(1,(innerWidth-32)/794);$('#d1').onclick=()=>dlPdf(fn);$('#d2').onclick=()=>dlXls(title,per,body,fn)}
+const bln=s=>new Date(s+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+function ab(k,b){const D=S.get('abs',{})[k.id]||{};return k.sw.map(s=>{const r={s,H:0,S:0,I:0,A:0};Object.keys(D).filter(t=>t.startsWith(b)).forEach(t=>{const c=D[t][s.id];if(c)r[c]++});return r})}
+V.kelas=function(m){$('#ttl').textContent='Kelas dan absensi';const L=S.get('kls',[]);
+ m.innerHTML=`<label>Tambah kelas</label><div class="row"><input id="kn" placeholder="mis. VII-A" style="flex:1"><button class="btn" id="ka" style="margin:0">Tambah</button></div><div class="list">${L.map(k=>`<div><span><b>${esc(k.nama)}</b><br><small>${k.sw.length} siswa</small></span><span><button class="btn" onclick="go('kdet',${k.id})">Buka</button><button class="btn red" onclick="delK(${k.id})">Hapus</button></span></div>`).join('')||'<div>Belum ada kelas.</div>'}</div>`;
+ $('#ka').onclick=()=>{const n=$('#kn').value.trim();if(!n)return;L.push({id:Date.now(),nama:n,sw:[]});S.set('kls',L);go('kelas')}};
+function delK(id){if(!confirm('Hapus kelas beserta absennya?'))return;S.set('kls',S.get('kls',[]).filter(k=>k.id!==id));const a=S.get('abs',{});delete a[id];S.set('abs',a);go('kelas')}
+V.kdet=function(m,id,tg){const L=S.get('kls',[]),k=L.find(x=>x.id===id);if(!k)return go('kelas');$('#ttl').textContent='Kelas '+k.nama;tg=tg||ymd();const d=(S.get('abs',{})[id]||{})[tg]||{};
+ m.innerHTML=`<h3>Absen harian</h3><input type="date" id="at" value="${tg}"><div class="list">${k.sw.map(s=>`<div><span>${esc(s.nama)}<br><small>${esc(s.nis)}</small></span><select data-s="${s.id}" style="width:auto">${['H','S','I','A'].map(c=>`<option${(d[s.id]||'H')==c?' selected':''}>${c}</option>`).join('')}</select></div>`).join('')||'<div>Belum ada siswa. Unggah daftar siswa di bawah.</div>'}</div>
+ <button class="btn" id="as">Simpan absen</button><div class="note">H hadir, S sakit, I izin, A alpa.</div>
+ <h3>Daftar siswa</h3><label>Unggah file CSV atau TXT (satu siswa per baris: NIS,Nama atau Nama saja). Dari Excel, simpan dulu sebagai CSV.</label><input type="file" id="su" accept=".csv,.txt,text/*">
+ <label>Tambah manual</label><input id="sn" placeholder="Nama siswa"><button class="btn alt" id="sm">Tambah siswa</button><button class="btn red" id="sh">Hapus semua siswa</button>
+ <h3>Rekap bulanan kelas</h3><input type="month" id="rb2" value="${tg.slice(0,7)}"><button class="btn" id="rk">Lihat rekap</button>`;
+ $('#at').onchange=e=>V.kdet($('#m'),id,e.target.value);
+ $('#as').onclick=()=>{const A=S.get('abs',{}),o={};document.querySelectorAll('[data-s]').forEach(e=>o[e.dataset.s]=e.value);(A[id]=A[id]||{})[$('#at').value]=o;S.set('abs',A);alert('Absen tersimpan.')};
+ $('#su').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{r.result.split(/\r?\n/).forEach((ln,i)=>{const p=ln.split(/[,;\t]/).map(x=>x.trim().replace(/^"|"$/g,'')).filter(Boolean);if(!p.length||(i==0&&/nama/i.test(ln)))return;k.sw.push({id:Date.now()+i,nis:p.length>1?p[0]:'',nama:p.length>1?p[1]:p[0]})});S.set('kls',L);V.kdet($('#m'),id,tg)};r.readAsText(f)};
+ $('#sm').onclick=()=>{const n=$('#sn').value.trim();if(!n)return;k.sw.push({id:Date.now(),nis:'',nama:n});S.set('kls',L);V.kdet($('#m'),id,tg)};
+ $('#sh').onclick=()=>{if(confirm('Hapus semua siswa di kelas ini?')){k.sw=[];S.set('kls',L);V.kdet($('#m'),id,tg)}};
+ $('#rk').onclick=()=>{const b=$('#rb2').value||tg.slice(0,7);doc($('#m'),`go('kdet',${id})`,'Rekap Absensi Kelas '+k.nama,'Bulan: '+bln(b),`<table class="rk" border="1"><tr><th>No</th><th>NIS</th><th>Nama</th><th>H</th><th>S</th><th>I</th><th>A</th></tr>${ab(k,b).map((z,i)=>`<tr><td>${i+1}</td><td>${esc(z.s.nis)}</td><td>${esc(z.s.nama)}</td><td>${z.H}</td><td>${z.S}</td><td>${z.I}</td><td>${z.A}</td></tr>`).join('')}</table>`,'absen_'+k.nama.replace(/\W+/g,'_')+'_'+b)}};
+V.lapbul=function(m,b){$('#ttl').textContent='Laporan bulanan';b=b||ymd().slice(0,7);const n=S.get('lap_'+b,{kendala:'',tl:''});
+ m.innerHTML=`<label>Bulan</label><input type="month" id="lb" value="${b}"><label>Kendala / hambatan</label><textarea id="lk">${esc(n.kendala)}</textarea><label>Rencana tindak lanjut</label><textarea id="lt">${esc(n.tl)}</textarea><div class="note">Laporan mengambil data otomatis dari jurnal, agenda, dan absensi pada bulan yang dipilih. Rincian permasalahan siswa tidak dicantumkan demi kerahasiaan.</div><button class="btn" id="lg2">Buat laporan</button>`;
+ $('#lb').onchange=e=>V.lapbul(m,e.target.value);
+ $('#lg2').onclick=()=>{const q={kendala:$('#lk').value,tl:$('#lt').value};S.set('lap_'+b,q);
+  const J=S.get('jr',[]).filter(x=>x.tgl.startsWith(b)).sort((p,r)=>p.tgl.localeCompare(r.tgl)),G=S.get('ag',[]).filter(x=>x.tgl.startsWith(b)),cnt={};J.forEach(x=>cnt[x.jenis]=(cnt[x.jenis]||0)+1);
+  const tb=(h,r)=>`<table class="rk" border="1"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const ks=S.get('kls',[]).map(k=>{const t=[0,0,0,0];ab(k,b).forEach(z=>['H','S','I','A'].forEach((c,i)=>t[i]+=z[c]));const s=t[0]+t[1]+t[2]+t[3];return [k.nama,k.sw.length,...t,s?Math.round(t[0]/s*100)+'%':'-']});
+  const body=`<p><b>A. Layanan bimbingan dan konseling</b>\nJumlah layanan: ${J.length}</p>${tb(['Jenis layanan','Jumlah'],Object.keys(cnt).map(k=>[k,cnt[k]]))}<p></p>${tb(['Tanggal','Siswa','Kelas','Jenis layanan'],J.map(x=>[fd(x.tgl),x.nama,x.kelas,x.jenis]))}<p style="margin-top:10px"><b>B. Agenda kegiatan</b>\nTotal ${G.length}; selesai ${G.filter(x=>x.st=='Selesai').length}; belum atau ditunda ${G.filter(x=>x.st!='Selesai').length}.</p><p><b>C. Kehadiran siswa</b></p>${tb(['Kelas','Siswa','H','S','I','A','Kehadiran'],ks)}<p style="margin-top:10px"><b>D. Kendala</b>\n${esc(q.kendala)||'-'}</p><p><b>E. Rencana tindak lanjut</b>\n${esc(q.tl)||'-'}</p>`;
+  doc(m,`V.lapbul($('#m'),'${b}')`,'Laporan Bulanan Guru BK','Bulan: '+bln(b),body,'laporan_'+b)}};
+function kopFix(){const p=P();if(!p.logo&&!p.logo2)return;document.querySelectorAll('.kop:not([data-f])').forEach(k=>{k.dataset.f=1;const sp=()=>{const s=document.createElement('span');s.style.cssText='width:83px;flex:none';return s};
+ if(!(k.firstElementChild&&k.firstElementChild.tagName=='IMG'))k.insertBefore(sp(),k.firstChild);
+ if(p.logo2){const i=new Image();i.src=p.logo2;k.appendChild(i)}else k.appendChild(sp())})}
+new MutationObserver(kopFix).observe(document.body,{childList:true,subtree:true});
+V.kop=function(m){$('#ttl').textContent='Kop surat dan profil';const p=P(),f=[['k1','Baris 1 kop (pemerintah)'],['k2','Baris 2 kop (dinas)'],['sch','Nama sekolah'],['addr','Alamat, telepon, email'],['kota','Kota/tempat surat'],['kepsek','Nama kepala sekolah'],['nipkepsek','NIP kepala sekolah'],['bk','Nama guru BK'],['nipbk','NIP guru BK']];
+ const lg=(k,l)=>`<label>${l}</label><input type="file" accept="image/*" data-lg="${k}">${p[k]?`<img src="${p[k]}" style="height:56px;margin-top:6px"> <button class="btn red" data-rl="${k}">Hapus</button>`:''}`;
+ m.innerHTML=f.map(x=>`<label>${x[1]}</label><input id="f_${x[0]}" value="${esc(p[x[0]])}">`).join('')+lg('logo','Logo kiri (mis. logo kabupaten/kota)')+lg('logo2','Logo kanan (mis. logo sekolah)')+'<br><button class="btn" id="sv">Simpan</button>';
+ const rd=()=>{const q=P();f.forEach(x=>q[x[0]]=$('#f_'+x[0]).value);return q};
+ $('#sv').onclick=()=>{S.set('p',rd());go('home')};
+ document.querySelectorAll('[data-lg]').forEach(i=>i.onchange=e=>img(e.target.files[0],300,d=>{const q=rd();q[i.dataset.lg]=d;S.set('p',q);V.kop(m)}));
+ document.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const q=rd();q[b.dataset.rl]='';S.set('p',q);V.kop(m)})};
+const W='\nHari, tanggal : {{hari_tanggal}}\nPukul : {{pukul}}\nTempat : {{tempat}}\n',E='\nDemikian disampaikan. Atas perhatian dan kehadirannya diucapkan terima kasih.',
+YS='Yth. Sdr. {{nama}}\nKelas {{kelas}}\ndi tempat\n\nDengan hormat,\n',YO='Yth. Bapak/Ibu {{ortu}}\norang tua/wali dari {{nama}} (Kelas {{kelas}})\ndi tempat\n\nDengan hormat,\n';
+const NS=[
+{k:'Pemanggilan siswa',t:'Terlambat datang berulang',b:YS+'Berdasarkan catatan kehadiran, Saudara tercatat terlambat datang ke sekolah sebanyak {{jumlah_kali}} kali. Guru BK ingin berbincang untuk membantu Saudara mengatasi kendala tersebut. Mohon hadir pada:\n'+W+E},
+{k:'Pemanggilan siswa',t:'Tidak hadir tanpa keterangan',b:YS+'Berdasarkan catatan kehadiran, Saudara tidak hadir tanpa keterangan selama {{jumlah_hari}} hari, yaitu pada {{tanggal_tidak_hadir}}. Kami ingin mendengar kendala yang Saudara hadapi dan membantu mencari jalan keluarnya. Mohon hadir pada:\n'+W+E},
+{k:'Pemanggilan siswa',t:'Pelanggaran tata tertib',b:YS+'Sehubungan dengan hal yang perlu dibicarakan terkait ketaatan terhadap tata tertib sekolah, yaitu {{hal_yang_dibahas}}, kami mohon Saudara hadir untuk berdiskusi dengan Guru BK pada:\n'+W+E},
+{k:'Pemanggilan siswa',t:'Motivasi atau prestasi belajar menurun',b:YS+'Kami memperhatikan adanya perubahan pada {{uraian_perkembangan}}. Guru BK ingin mendampingi Saudara agar dapat kembali belajar dengan nyaman. Mohon hadir pada:\n'+W+E},
+{k:'Pemanggilan orang tua/wali',t:'Siswa tidak hadir tanpa keterangan',b:YO+'Berdasarkan catatan kehadiran, putra/putri Bapak/Ibu tidak hadir di sekolah selama {{jumlah_hari}} hari tanpa keterangan. Kami mengundang Bapak/Ibu berdiskusi bersama Guru BK agar dapat dicari solusi terbaik. Mohon hadir pada:\n'+W+E},
+{k:'Pemanggilan orang tua/wali',t:'Pelanggaran tata tertib',b:YO+'Kami mengundang Bapak/Ibu untuk membicarakan hal terkait ketaatan terhadap tata tertib sekolah, yaitu {{hal_yang_dibahas}}. Pertemuan ini bertujuan mencari solusi bersama demi kebaikan putra/putri Bapak/Ibu. Mohon hadir pada:\n'+W+E},
+{k:'Pemanggilan orang tua/wali',t:'Perkembangan belajar dan perilaku',b:YO+'Kami mengundang Bapak/Ibu untuk mendiskusikan perkembangan belajar dan perilaku putra/putri Bapak/Ibu, khususnya {{uraian_perkembangan}}. Mohon hadir pada:\n'+W+E},
+{k:'Pemanggilan orang tua/wali',t:'Panggilan lanjutan (kedua)',b:YO+'Menindaklanjuti surat pemanggilan nomor {{nomor_surat_sebelumnya}} yang belum dapat dipenuhi, kami kembali mengundang Bapak/Ibu untuk hadir pada:\n'+W+'\nKehadiran Bapak/Ibu sangat penting bagi kebaikan putra/putri Bapak/Ibu. Terima kasih.'},
+{k:'Pemberitahuan dan undangan',t:'Pemberitahuan ketidakhadiran siswa',b:YO+'Kami memberitahukan bahwa putra/putri Bapak/Ibu tercatat tidak hadir tanpa keterangan sebanyak {{jumlah_hari}} hari pada bulan {{bulan}}. Mohon Bapak/Ibu memberikan keterangan kepada sekolah paling lambat {{batas_waktu}}.\n\nTerima kasih atas perhatian dan kerja samanya.'},
+{k:'Pemberitahuan dan undangan',t:'Undangan pertemuan orang tua (parenting)',b:'Yth. Bapak/Ibu Orang Tua/Wali Siswa Kelas {{kelas}}\ndi tempat\n\nDengan hormat,\nDalam rangka mendukung tumbuh kembang peserta didik, kami mengundang Bapak/Ibu pada kegiatan {{nama_kegiatan}} dengan tema {{tema}}:\n'+W+E},
+{k:'Layanan BK',t:'Persetujuan orang tua untuk konseling',s:'perj',b:'Yang bertanda tangan di bawah ini, {{ortu}}, orang tua/wali dari {{nama}} (Kelas {{kelas}}), menyatakan mengetahui dan menyetujui putra/putri kami mengikuti layanan konseling dengan Guru BK terkait {{keperluan_umum}}. Kami memahami bahwa isi konseling bersifat rahasia dan hanya dapat disampaikan kepada pihak lain atas persetujuan atau sesuai ketentuan yang berlaku.\n\nDemikian pernyataan ini kami buat dengan sebenarnya.'},
+{k:'Layanan BK',t:'Surat rujukan (referral)',b:'Yth. {{lembaga_tujuan}}\ndi tempat\n\nDengan hormat,\nBersama ini kami merujuk peserta didik:\nNama : {{nama}}\nKelas : {{kelas}}\nuntuk memperoleh layanan lanjutan terkait {{keperluan_umum}}. Sekolah telah memberikan layanan bimbingan dan konseling, dan kami memandang perlu penanganan oleh pihak yang berkompeten. Orang tua/wali telah mengetahui rujukan ini.\n\nAtas bantuan dan kerja samanya kami ucapkan terima kasih.'},
+{k:'Layanan BK',t:'Surat keterangan mengikuti layanan BK',b:'Yang bertanda tangan di bawah ini menerangkan bahwa:\nNama : {{nama}}\nKelas : {{kelas}}\ntelah mengikuti layanan bimbingan dan konseling di sekolah pada {{hari_tanggal}}. Surat keterangan ini dibuat untuk {{keperluan_surat}}.\n\nDemikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'},
+{k:'Layanan BK',t:'Berita acara konseling atau mediasi',b:'Pada hari {{hari_tanggal}} pukul {{pukul}} bertempat di {{tempat}}, telah dilaksanakan {{jenis_kegiatan}} yang dihadiri oleh {{peserta}}.\n\nHal yang dibahas:\n{{uraian_pembahasan}}\n\nKesepakatan dan tindak lanjut:\n{{hasil_kesepakatan}}\n\nDemikian berita acara ini dibuat dengan sebenarnya.'},
+{k:'Koordinasi dan pernyataan',t:'Permohonan informasi ke wali kelas atau guru mapel',b:'Yth. {{penerima}}\ndi tempat\n\nDengan hormat,\nDalam rangka pendampingan peserta didik atas nama {{nama}} (Kelas {{kelas}}), kami mohon informasi mengenai {{informasi_diminta}} paling lambat {{batas_waktu}}. Mohon informasi tersebut dijaga kerahasiaannya.\n\nTerima kasih atas kerja samanya.'},
+{k:'Koordinasi dan pernyataan',t:'Pernyataan orang tua untuk pendampingan',s:'perj',b:'Saya yang bertanda tangan di bawah ini, {{ortu}}, orang tua/wali dari {{nama}} (Kelas {{kelas}}), menyatakan bersedia mendampingi putra/putri saya dengan: {{komitmen_pendampingan}}\n\nSaya bersedia berkoordinasi dengan sekolah secara berkala. Demikian pernyataan ini saya buat dengan sungguh-sungguh.'}];
+function runT(c,id){const ks=[...new Set([...c.b.matchAll(/{{\s*([\w ]+?)\s*}}/g)].map(x=>x[1]))];cur='n'+id;vals=S.get('v_'+cur,{});$('#ttl').textContent=c.t;
+ sheet($('#m'),ks.map(k=>[k,k.replace(/_/g,' '),/uraian|isi|alasan|kronologi|hasil|komitmen|tindakan|masalah|syarat|keperluan|dibahas|diminta/.test(k)?'t':'',k=='tempat'?'Ruang BK':'']),v=>'<p>'+c.b.replace(/{{\s*([\w ]+?)\s*}}/g,(_,k)=>v[k]||'........')+'</p>',c.t,c.s||'bk')}
+V.naskah=function(m){$('#ttl').textContent='Perbendaharaan naskah';let last='';
+ m.innerHTML='<div class="note">Pilih naskah, lalu isi kolom yang tersedia. Teks surat terisi otomatis. Di halaman surat, centang “Edit naskah secara manual” untuk mengubah teksnya. Tombol Simpan menyalin naskah ke menu Surat lain supaya templatnya bisa diubah permanen.</div>'+NS.map((n,i)=>{const h=n.k!=last?`<h3>${(last=n.k)}</h3>`:'';return h+`<div class="list"><div><b>${esc(n.t)}</b><span><button class="btn" onclick="runT(NS[${i}],${i})">Pakai</button><button class="btn alt" onclick="svN(${i})">Simpan</button></span></div></div>`}).join('')};
+function svN(i){const L=S.get('ct',[]);L.push({id:Date.now(),t:NS[i].t,b:NS[i].b});S.set('ct',L);alert('Disimpan ke menu Surat lain.')}
+const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('bk_')),bkSnap=()=>{const d={};bkKeys().forEach(k=>d[k]=localStorage.getItem(k));return d},bkPut=d=>{bkKeys().forEach(k=>localStorage.removeItem(k));Object.keys(d).filter(k=>k.startsWith('bk_')).forEach(k=>localStorage.setItem(k,d[k]))};
+V.cadangan=function(m){$('#ttl').textContent='Cadangan dan pemulihan';const lb=S.get('lb',null);
+ m.innerHTML=`<div class="note">Cadangan berisi semua data aplikasi: profil, kop dan logo, foto, surat, jurnal, agenda, kelas dan absensi, laporan, serta tata tertib. File ini memuat data siswa yang rahasia, jadi simpan di tempat yang aman.</div><p>Cadangan terakhir: ${lb?esc(lb):'belum pernah'}</p><button class="btn" id="cb">Buat cadangan</button>
+ <h3>Pulihkan data</h3><label>Pilih file cadangan (.json)</label><input type="file" id="cr" accept=".json,application/json,text/plain"><div class="note">Memulihkan akan menimpa data yang ada sekarang di aplikasi ini.</div>`;
+ $('#cb').onclick=async()=>{S.set('lb',new Date().toLocaleString('id-ID'));await saveFile('cadangan_ruangbk_'+ymd()+'.json','application/json',new TextEncoder().encode(JSON.stringify({app:'ruangbk',v:1,d:bkSnap()})));V.cadangan(m)};
+ $('#cr').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result);if(o.app!=='ruangbk'||!o.d)throw 0}catch(x){return alert('File cadangan tidak valid.')}
+  if(!confirm('Pulihkan data dari file ini? Data yang ada sekarang akan ditimpa.'))return;const old=bkSnap();
+  try{bkPut(o.d);alert('Data berhasil dipulihkan.');skin();go('home')}catch(x){try{bkPut(old)}catch(y){}alert('Gagal memulihkan data. Data lama dikembalikan.')}};r.readAsText(f)}};
+document.head.insertAdjacentHTML('beforeend','<style>.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.st3 div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:.78rem;color:var(--mut)}.st3 b{display:block;font-size:1.4rem;color:var(--ink)}.bar{height:8px;border-radius:4px;background:var(--ac)}</style>');
+const BID=['Pribadi','Sosial','Belajar','Karier'],LY=['Klasikal','Kelompok','Individual','Konsultasi','Mediasi','Lainnya'],STR=['Terencana','Terlaksana','Dibatalkan'];
+Object.assign(CFG,{
+ks:{t:'Manajemen kasus',pg:'kasus',add:'Catat kasus',sum:x=>`<b>${fd(x.tgl)}</b> ${esc(x.nama)} (${esc(x.kelas)})<br><small>${esc(x.kat)} · ${esc(x.st)}${x.tl?' · tindak lanjut '+fd(x.tl):''}</small>`,f:[['tgl','Tanggal','date'],['nama','Nama siswa'],['kelas','Kelas'],['kat','Kategori','s',['Belajar','Pribadi','Sosial','Karier','Kedisiplinan','Keluarga','Lainnya']],['uraian','Uraian kasus','t'],['tindakan','Penanganan yang dilakukan','t'],['st','Status','s',['Baru','Dalam penanganan','Tindak lanjut','Selesai']],['tl','Tanggal tindak lanjut','date']]},
+pl:{t:'Pelanggaran dan pembinaan',pg:'pelanggaran',add:'Catat pelanggaran',sum:x=>`<b>${fd(x.tgl)}</b> ${esc(x.nama)} (${esc(x.kelas)})<br><small>${esc(x.tahap)} · pelanggaran ke-${S.get('pl',[]).filter(r=>(r.nama||'').toLowerCase()==(x.nama||'').toLowerCase()&&r.tgl<=x.tgl).length}</small>`,f:[['tgl','Tanggal','date'],['nama','Nama siswa'],['kelas','Kelas'],['pel','Pelanggaran','t'],['tahap','Tahap pembinaan','s',['Pembinaan lisan','Peringatan tertulis 1','Peringatan tertulis 2','Pemanggilan orang tua','Pembinaan khusus bersama sekolah']],['tl','Tindak lanjut','t']]},
+pb:{t:'Program BK',pg:'program',add:'Tambah program',asc:1,sum:x=>`<b>${fd(x.tgl)}</b> ${esc(x.keg)}<br><small>${esc(x.bidang)} · ${esc(x.layanan)} · ${esc(x.st)}</small>`,f:[['tgl','Tanggal mulai','date'],['tahun','Tahun ajaran / semester'],['bidang','Bidang layanan','s',BID],['layanan','Jenis layanan','s',LY],['keg','Kegiatan','t'],['sasaran','Sasaran'],['ind','Indikator keberhasilan','t'],['st','Status','s',STR]]},
+rp:{t:'Rencana Pelaksanaan Layanan (RPL)',pg:'rpl',add:'Buat RPL',asc:1,sum:x=>`<b>${fd(x.tgl)}</b> ${esc(x.topik)}<br><small>${esc(x.layanan)} · ${esc(x.kelas)} · ${esc(x.st)}</small>`,f:[['tgl','Tanggal pelaksanaan','date'],['kelas','Kelas / sasaran'],['bidang','Bidang layanan','s',BID],['layanan','Jenis layanan','s',LY],['topik','Topik'],['tujuan','Tujuan layanan','t'],['keg','Kegiatan (pendahuluan, inti, penutup)','t'],['metode','Metode / media'],['eval','Evaluasi (proses dan hasil)','t'],['st','Status','s',['Terencana','Terlaksana']]]}});
+V.kasus=m=>crud(m,'ks');V.pelanggaran=m=>crud(m,'pl');V.program=m=>crud(m,'pb');V.rpl=m=>crud(m,'rp');
+function one(k,id){const c=CFG[k],x=S.get(k,[]).find(r=>r.id===id);doc($('#m'),`go('${pg(k)}')`,c.t,fd(x.tgl),`<table class="t">${c.f.map(f=>`<tr><td style="white-space:nowrap"><b>${f[1]}</b></td><td>:</td><td style="white-space:pre-wrap">${esc(f[2]=='date'?fd(x[f[0]]):x[f[0]])}</td></tr>`).join('')}</table>`,k+'_'+x.tgl)}
+const rt=(h,r)=>`<table class="rk" border="1"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${esc(y)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">-</td></tr>`}</table>`;
+V.siswa=function(m){$('#ttl').textContent='Data siswa';const A=[];S.get('kls',[]).forEach(k=>k.sw.forEach(s=>A.push({k,s})));
+ m.innerHTML=`<input id="sq" placeholder="Cari nama siswa"><div class="note">Daftar siswa diambil dari menu Kelas dan absensi. Tambahkan siswa di sana lebih dulu.</div><div class="list">${A.map(x=>`<div><span><b>${esc(x.s.nama)}</b><br><small>Kelas ${esc(x.k.nama)} · ${esc(x.s.nis)}</small></span><button class="btn" onclick="go('sdet',[${x.k.id},${x.s.id}])">Buka</button></div>`).join('')||'<div>Belum ada siswa.</div>'}</div>`;
+ $('#sq').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('.list>div').forEach(d=>d.style.display=d.textContent.toLowerCase().includes(v)?'':'none')}};
+V.sdet=function(m,a){const k=S.get('kls',[]).find(x=>x.id==a[0]),s=k&&k.sw.find(x=>x.id==a[1]);if(!s)return go('siswa');$('#ttl').textContent=s.nama;
+ const d=S.get('prf',{})[s.id]||{},F=[['ttl','Tempat, tanggal lahir'],['jk','Jenis kelamin','s',['','Laki-laki','Perempuan']],['alamat','Alamat','t'],['ayah','Nama ayah/wali'],['ibu','Nama ibu'],['kerja','Pekerjaan orang tua/wali'],['hp','Nomor HP orang tua/wali'],['hobi','Hobi dan minat'],['cita','Cita-cita'],['cat','Catatan umum (hindari data sensitif)','t']],
+ nm=s.nama.toLowerCase(),mt=r=>(r.nama||'').toLowerCase()==nm,J=S.get('jr',[]).filter(mt),K=S.get('ks',[]).filter(mt),PL=S.get('pl',[]).filter(mt),ar=ab(k,'').find(z=>z.s.id==s.id)||{H:0,S:0,I:0,A:0};
+ m.innerHTML=`<div class="note">${esc(k.nama)} · ${esc(s.nis)}<br>Riwayat: ${J.length} layanan, ${K.length} kasus, ${PL.length} pelanggaran. Kehadiran H${ar.H} S${ar.S} I${ar.I} A${ar.A}.<br><small>Riwayat dicocokkan lewat nama siswa yang sama persis di jurnal, kasus, dan pelanggaran.</small></div>`+F.map(f=>`<label>${f[1]}</label>`+(f[2]=='t'?`<textarea data-p="${f[0]}">${esc(d[f[0]])}</textarea>`:f[2]=='s'?`<select data-p="${f[0]}">${f[3].map(o=>`<option${d[f[0]]==o?' selected':''}>${o}</option>`).join('')}</select>`:`<input data-p="${f[0]}" value="${esc(d[f[0]])}">`)).join('')+`<button class="btn" id="ps">Simpan</button><button class="btn alt" id="pc">Cetak buku pribadi</button>`;
+ const rd=()=>{const o={};document.querySelectorAll('[data-p]').forEach(e=>o[e.dataset.p]=e.value);return o};
+ $('#ps').onclick=()=>{const P2=S.get('prf',{});P2[s.id]=rd();S.set('prf',P2);alert('Tersimpan.')};
+ $('#pc').onclick=()=>{const P2=S.get('prf',{}),o=rd();P2[s.id]=o;S.set('prf',P2);
+  doc($('#m'),`go('sdet',[${k.id},${s.id}])`,'Buku Pribadi Siswa','Kelas '+k.nama,`<p><b>A. Identitas</b></p><table class="t"><tr><td>Nama</td><td>:</td><td>${esc(s.nama)}</td></tr><tr><td>NIS</td><td>:</td><td>${esc(s.nis)}</td></tr>${F.map(f=>`<tr><td>${f[1].replace(/ \(.*/,'')}</td><td>:</td><td style="white-space:pre-wrap">${esc(o[f[0]])}</td></tr>`).join('')}</table><p><b>B. Riwayat layanan</b></p>${rt(['Tanggal','Jenis layanan','Tindak lanjut'],J.map(x=>[fd(x.tgl),x.jenis,x.tl]))}<p style="margin-top:10px"><b>C. Kasus</b></p>${rt(['Tanggal','Kategori','Status'],K.map(x=>[fd(x.tgl),x.kat,x.st]))}<p style="margin-top:10px"><b>D. Pelanggaran dan pembinaan</b></p>${rt(['Tanggal','Tahap pembinaan'],PL.map(x=>[fd(x.tgl),x.tahap]))}<p style="margin-top:10px"><b>E. Kehadiran</b>\nHadir ${ar.H}, sakit ${ar.S}, izin ${ar.I}, alpa ${ar.A}</p>`,'buku_pribadi_'+s.nama.replace(/\W+/g,'_'))}};
+async function inf(u){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+async function readXlsx(buf){const u=new Uint8Array(buf),dv=new DataView(buf),td=new TextDecoder();let e=u.length-22;while(e>0&&dv.getUint32(e,true)!=0x06054b50)e--;
+ let n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true);const F={};
+ for(let i=0;i<n;i++){const nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);F[td.decode(u.subarray(p+46,p+46+nl))]={m:dv.getUint16(p+10,true),cs:dv.getUint32(p+20,true),lo:dv.getUint32(p+42,true)};p+=46+nl+xl+cl}
+ const get=async nm=>{const f=F[nm];if(!f)return null;const o=f.lo,s=o+30+dv.getUint16(o+26,true)+dv.getUint16(o+28,true),d=u.subarray(s,s+f.cs);return td.decode(f.m?await inf(d):d)};
+ const dp=x=>new DOMParser().parseFromString(x,'text/xml'),ss=await get('xl/sharedStrings.xml'),nmS=Object.keys(F).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];if(!nmS)throw new Error('lembar kerja tidak ditemukan');
+ const S2=ss?[...dp(ss).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+ return [...dp(await get(nmS)).getElementsByTagName('row')].map(r=>{const o=[];[...r.getElementsByTagName('c')].forEach(c=>{const col=(c.getAttribute('r')||'A').replace(/\d/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1,t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],is=c.getElementsByTagName('t')[0];o[col]=t=='s'&&v?S2[+v.textContent]:t=='inlineStr'&&is?is.textContent:v?v.textContent:''});return Array.from(o,x=>x??'')})}
+const kd0=V.kdet;
+V.kdet=function(m,id,tg){kd0(m,id,tg);const su=$('#su');if(!su)return;tg=tg||ymd();su.accept='.xlsx,.csv,.txt,text/*';su.previousElementSibling.textContent='Unggah daftar siswa (.xlsx, .csv, atau .txt). Kolom: NIS lalu Nama, atau Nama saja.';
+ su.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const L=S.get('kls',[]),k=L.find(x=>x.id===id);let R;
+  if(/\.xlsx$/i.test(f.name))R=await readXlsx(await f.arrayBuffer());else R=(await f.text()).split(/\r?\n/).map(l=>l.split(/[,;\t]/));
+  let c=0;R.forEach((r,i)=>{const p=r.map(x=>String(x).trim().replace(/^"|"$/g,'')).filter(Boolean);if(!p.length||(i==0&&/nama/i.test(p.join(' '))))return;k.sw.push({id:Date.now()+i,nis:p.length>1?p[0]:'',nama:p.length>1?p[1]:p[0]});c++});
+  S.set('kls',L);alert(c+' siswa diimpor.');V.kdet($('#m'),id,tg)}catch(x){alert('Gagal membaca file: '+(x.message||x))}}};
+function stat(){const b=ymd().slice(0,7),t0=ymd(),J=S.get('jr',[]).filter(x=>x.tgl.startsWith(b)),K=S.get('ks',[]).filter(x=>x.st!='Selesai'),du=K.filter(x=>x.tl&&x.tl<=t0).length,PL=S.get('pl',[]).filter(x=>x.tgl.startsWith(b)).length,Ks=S.get('kls',[]);let h=0,n=0;Ks.forEach(k=>ab(k,b).forEach(z=>{h+=z.H;n+=z.H+z.S+z.I+z.A}));
+ const c={};J.forEach(x=>c[x.jenis]=(c[x.jenis]||0)+1);const mx=Math.max(1,...Object.values(c));
+ return `<div class="today"><b class="serif">Ringkasan ${bln(b)}</b><div class="st3"><div><b>${J.length}</b>layanan</div><div><b>${K.length}</b>kasus aktif</div><div><b>${du}</b>tindak lanjut jatuh tempo</div><div><b>${PL}</b>pelanggaran dicatat</div><div><b>${Ks.reduce((a,k)=>a+k.sw.length,0)}</b>siswa</div><div><b>${n?Math.round(h/n*100)+'%':'-'}</b>kehadiran</div></div>${Object.keys(c).map(k=>`<div style="margin-top:6px"><small>${esc(k)} (${c[k]})</small><div class="bar" style="width:${c[k]/mx*100}%"></div></div>`).join('')}</div>`}
+const hm0=V.home;V.home=function(m){hm0(m);const g=m.querySelector('.grid');if(g)g.insertAdjacentHTML('beforebegin',stat())};
+skin();go('home');
+</script></body></html>
